@@ -1,0 +1,82 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-night: #0a0e27;
+  --color-ink: #1a1035;
+  --color-gold: #e8b86d;
+  --color-rose: #e8a0a8;
+  --color-cream: #f5efe6;
+  --color-mist: #9b93b8;
+  --font-display: "Playfair Display", serif;
+  --font-body: "Manrope", sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+@theme inline {
+  --color-background: var(--color-night);
+  --color-foreground: var(--color-cream);
+  --color-border: color-mix(in oklab, var(--color-gold) 25%, transparent);
+  --color-primary: var(--color-gold);
+  --color-primary-foreground: var(--color-night);
+  --color-muted-foreground: var(--color-mist);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flash {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@utility animate-shake {
+  animation: shake 0.45s ease-in-out;
+}
+
+@utility animate-rise {
+  animation: riseIn 0.6s ease-out both;
+}
+
+@utility animate-flash {
+  animation: flash 1.5s ease-out forwards;
+}
+
+@utility glow-gold {
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+  &:hover {
+    box-shadow: 0 0 28px color-mix(in oklab, var(--color-gold) 45%, transparent);
+    transform: translateY(-2px);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-night);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
